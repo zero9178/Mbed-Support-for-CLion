@@ -3,10 +3,11 @@ package net.zero9178.mbed.gui
 import com.intellij.openapi.fileChooser.FileChooserDescriptor
 import com.intellij.openapi.ui.TextBrowseFolderListener
 import com.intellij.openapi.util.SystemInfo
-import com.intellij.util.io.exists
+//import com.intellij.util.io.exists
 import net.zero9178.mbed.state.MbedState
 import java.io.File
 import java.nio.file.Paths
+import kotlin.io.path.exists
 
 /**
  * Settings GUI for changing CLI Path

@@ -2,6 +2,7 @@ package net.zero9178.mbed.gui;
 
 import com.intellij.openapi.actionSystem.*;
 import com.intellij.openapi.components.ServiceManager;
+import com.intellij.openapi.components.Service;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.ui.ComboBox;
 import com.intellij.ui.*;
@@ -16,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.swing.*;
 import java.util.List;
 
+@Service(Service.Level.PROJECT)
 public abstract class MbedPackagesView {
     private BorderLayoutPanel myPanel;
 
@@ -59,7 +61,8 @@ public abstract class MbedPackagesView {
 
     @NotNull
     public static MbedPackagesView getInstance(Project project) {
-        return ServiceManager.getService(project, MbedPackagesView.class);
+//        return ServiceManager.getService(project, MbedPackagesView.class);
+        return project.getService(MbedPackagesView.class);
     }
 
     public abstract List<MbedPackage> getPackages();
