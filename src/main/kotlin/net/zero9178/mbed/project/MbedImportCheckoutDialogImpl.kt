@@ -23,7 +23,7 @@ import com.intellij.ui.DocumentAdapter
 import com.intellij.ui.components.JBTextField
 import com.intellij.ui.layout.panel
 import com.intellij.util.containers.ContainerUtil
-import com.intellij.util.io.exists
+//import com.intellij.util.io.exists
 import com.intellij.util.ui.JBEmptyBorder
 import com.intellij.util.ui.UIUtil
 import com.intellij.util.ui.components.BorderLayoutPanel
@@ -41,6 +41,7 @@ import java.nio.file.Paths
 import javax.swing.JComponent
 import javax.swing.JPanel
 import javax.swing.event.DocumentEvent
+import kotlin.io.path.exists
 
 private const val MBED_BASE_URL = "https://github.com/ARMmbed"
 
@@ -62,14 +63,14 @@ class MbedImportCheckoutDialogImpl(private val project: Project) : VcsCloneCompo
         fcd.isShowFileSystemRoots = true
         fcd.isHideIgnored = false
         directoryField.addBrowseFolderListener(
-            DvcsBundle.getString("clone.destination.directory.browser.title"),
-            DvcsBundle.getString("clone.destination.directory.browser.description"),
+            DvcsBundle.message("clone.destination.directory.browser.title"),
+            DvcsBundle.message("clone.destination.directory.browser.description"),
             project,
             fcd
         )
         mainPanel = panel {
-            row(VcsBundle.getString("vcs.common.labels.url")) { urlEditor(growX) }
-            row(VcsBundle.getString("vcs.common.labels.directory")) { directoryField(growX) }
+            row(VcsBundle.message("vcs.common.labels.url")) { urlEditor(growX) }
+            row(VcsBundle.message("vcs.common.labels.directory")) { directoryField(growX) }
                 .largeGapAfter()
             row {
                 errorComponent = BorderLayoutPanel(UIUtil.DEFAULT_HGAP, 0)
@@ -123,7 +124,7 @@ class MbedImportCheckoutDialogImpl(private val project: Project) : VcsCloneCompo
 
     override fun dispose() {}
 
-    override fun doClone(project: Project, listener: CheckoutProvider.Listener) {
+    override fun doClone(listener: CheckoutProvider.Listener) {
         val directory = directoryField.text.trim()
         ProgressManager.getInstance().run(
             MbedSyncTask(

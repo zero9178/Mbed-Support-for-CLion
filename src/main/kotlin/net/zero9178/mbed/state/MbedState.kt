@@ -2,9 +2,10 @@ package net.zero9178.mbed.state
 
 import com.intellij.execution.Platform
 import com.intellij.openapi.components.*
-import com.intellij.util.io.exists
+//import com.intellij.util.io.exists
 import java.io.File
 import java.nio.file.Paths
+import kotlin.io.path.exists
 
 /**
  * Application wide state that holds the CLI, the user's last used target as well as their last used directory

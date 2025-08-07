@@ -12,11 +12,12 @@ import com.intellij.openapi.vfs.newvfs.events.VFileCreateEvent
 import com.intellij.openapi.vfs.newvfs.events.VFileDeleteEvent
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
 import com.intellij.ui.EditorNotifications
-import com.intellij.util.io.exists
+//import com.intellij.util.io.exists
 import com.intellij.util.messages.Topic
 import net.zero9178.mbed.gui.MbedPackagesView
 import net.zero9178.mbed.state.MbedProjectState
 import java.nio.file.Paths
+import kotlin.io.path.exists
 
 /**
  * Per project component which records if any files called mbed_lib.json or mbed_app.json have changed since last

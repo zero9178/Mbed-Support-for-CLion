@@ -1,20 +1,32 @@
-<idea-plugin require-restart="true">
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
     <id>net.zero9178.mbed-support</id>
-    <name>Mbed Support</name>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+    <name>Mbed-support</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
     <vendor email="z3r09178@gmail.com" url="https://github.com/zero9178/Mbed-Support-for-CLion"/>
 
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Simple HTML elements (text formatting, paragraphs, and lists) can be added inside of <![CDATA[ ]]> tag.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
     <description><![CDATA[
     Plugin adding support for the Mbed ecosystem for CLion. Create new projects, edit project configurations,
      import existing projects, change microcontroller board and manage dependencies.
      <br/>
-     For further details and documentation see <a href="https://github.com/zero9178/Mbed-Support-for-CLion/blob/master/README.md">https://github.com/zero9178/Mbed-Support-for-CLion/blob/master/README.md</a>
-    ]]></description>
+     For further details and documentation see <a href="https://github.com/zero9178/Mbed-Support-for-CLion/blob/master/README.md">
+     https://github.com/zero9178/Mbed-Support-for-CLion/blob/master/README.md</a>
+  ]]></description>
 
-    <!-- please see http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
-         on how to target different products -->
+
+    <!-- Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
     <!-- uncomment to enable plugin in all products
     <depends>com.intellij.modules.lang</depends>
     -->
+    <depends>com.intellij.modules.clion</depends>
 
     <actions>
         <action class="net.zero9178.mbed.actions.MbedChangeTargetAction" id="Mbed.ChangeTarget"
@@ -34,11 +46,11 @@
         </action>
     </actions>
 
-    <depends>com.intellij.clion.embedded</depends>
-    <depends>com.intellij.modules.vcs</depends>
     <depends>Git4Idea</depends>
-    <depends>hg4idea</depends>
 
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+	 
     <extensions defaultExtensionNs="JavaScript">
         <JsonSchema.ProviderFactory implementation="net.zero9178.mbed.editor.MbedAppLibSchemaProviderFactory"/>
     </extensions>
